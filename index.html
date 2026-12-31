@@ -1,50 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wolf VPN – Быстрый и безопасный VPN</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --border: #334155;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> WOLF VPN</title>
+  <style>
+    :root {
+      --bg-color: #0b0c10;
+      --card-bg: #15171d;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            padding: 20px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-        .header {
-            text-align: center;
-        }
-    </style>
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .nav-buttons button {
+      background-color: var(--card-bg);
+      border: 1px solid #27272a;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 40px 0;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.7);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    /* Pricing section */
+    .pricing {
+      margin-top: 60px;
+    }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .features li {
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .pay-button {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      width: 100%;
+    }
+
+    .pay-button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 300px;
+        padding: 20px;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>Wolf VPN</h1>
-            <p>Ваш надежный и быстрый доступ в сеть</p>
-        </header>
-    </div>
+
+  <div class="container">
+    <header>
+      <div class="logo">WOLF VPN</div>
+      <nav class="nav-buttons">
+        <button onclick="scrollToSection('pricing')">Тарифы</button>
+        <button onclick="alert('Переход на страницу входа')">Войти</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <!-- Замените SRC на ссылку вашего изображения волка -->
+      <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=80" alt="Wolf" class="hero-bg">
+      <div class="hero-content">
+        <h1>WOLF VPN</h1>
+        <p>Защищенный доступ в интернет</p>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="pricing-header">
+        <h2>Тарифы</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card">
+          <div>
+            <h3>1 устройство</h3>
+            <div class="price">250 ₽/мес</div>
+            <ul class="features">
+              <li>✓ Безлимитный трафик</li>
+              <li>✓ Быстрые сервера</li>
+              <li>✓ Поддержка 24/7</li>
+            </ul>
+          </div>
+          <button class="pay-button" onclick="initiatePayment(250, '1 устройство')">Оплатить 250 ₽</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>3 устройства</h3>
+            <div class="price">350 ₽/мес</div>
+            <ul class="features">
+              <li>✓ Безлимитный трафик</li>
+              <li>✓ Fast Connect</li>
+              <li>✓ Защита в публичных сетях</li>
+            </ul>
+          </div>
+          <button class="pay-button" onclick="initiatePayment(350, '3 устройства')">Оплатить 350 ₽</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>5 устройств</h3>
+            <div class="price">450 ₽/мес</div>
+            <ul class="features">
+              <li>✓ Безлимитный трафик</li>
+              <li>✓ Премиум сервера</li>
+              <li>✓ Семейный доступ</li>
+            </ul>
+          </div>
+          <button class="pay-button" onclick="initiatePayment(450, '5 устройств')">Оплатить 450 ₽</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function initiatePayment(amount, planName) {
+      // Здесь должна быть логика интеграции с платежной системой (ЮKassa, Robokassa и т.д.)
+      // В качестве примера выводится окно с информацией
+      alert('Инициализация оплаты тарифа: ' + planName + ' на сумму ' + amount + ' ₽.\n\nВ реальном проекте здесь будет перенаправление на шлюз оплаты.');
+      
+      // Пример редиректа (закомментировано):
+      // window.location.href = 'https://payment-gateway.com/pay?amount=' + amount;
+    }
+  </script>
+
 </body>
 </html>
